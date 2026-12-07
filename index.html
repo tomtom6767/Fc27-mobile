@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07130f">
+    <meta name="description" content="A fast, local two-player street football showdown.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>RIVAL — Street Football</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/rival.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Rival home"><span class="brand-mark">R</span> RIVAL<span class="wordmark-dot">.</span></a>
+        <div class="match-tag"><span class="live-dot"></span> LOCAL MATCH <span class="tag-divider">/</span> <span id="match-mode-label">2 PLAYER</span></div>
+        <button class="sound-button" id="sound-toggle" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="sound-label">SOUND ON</span></button>
+        <button class="install-button" id="install-button" type="button" hidden>＋ INSTALL</button>
+      </header>
+
+      <section class="arena" aria-label="Rival football match">
+        <div class="stadium-glow"></div>
+        <div class="scoreboard" aria-live="polite">
+          <div class="team-score team-blue"><span class="team-dot"></span><span class="team-name" id="team-blue-name">REAL MADRID</span><strong id="score-blue">00</strong></div>
+          <div class="match-clock"><span class="clock-icon"></span><span id="clock">01:30</span></div>
+          <div class="team-score team-red"><strong id="score-red">00</strong><span class="team-name" id="team-red-name">BARCELONA</span><span class="team-dot"></span></div>
+        </div>
+
+        <canvas id="pitch" width="960" height="540" aria-label="Football pitch"></canvas>
+
+        <div class="player-label label-blue"><span class="label-number">01</span> <span id="field-blue-name">REAL MADRID</span> <span class="label-name">PLAYER ONE</span></div>
+        <div class="player-label label-red"><span class="label-number">02</span> <span id="field-red-name">BARCELONA</span> <span class="label-name">PLAYER TWO</span></div>
+
+        <div class="match-overlay" id="match-overlay">
+          <div class="overlay-card">
+            <div class="eyebrow"><span class="live-dot"></span> THE STREET IS YOURS</div>
+            <h1 id="overlay-title">OWN<br><span>THE PITCH.</span></h1>
+            <p id="overlay-copy">One ball. Two rivals. Ninety seconds to settle it.</p>
+            <div class="mode-picker" role="group" aria-label="Game mode">
+              <button class="mode-button is-selected" type="button" data-mode="local" aria-pressed="true">2 PLAYERS</button>
+              <button class="mode-button" type="button" data-mode="solo" aria-pressed="false">SOLO VS CPU</button>
+            </div>
+            <div class="team-pickers">
+              <label class="team-picker picker-blue"><span>PLAYER 1 · HOME</span><select id="team-blue-select" aria-label="Player one team"></select></label>
+              <span class="versus">VS</span>
+              <label class="team-picker picker-red"><span id="team-red-role">PLAYER 2 · AWAY</span><select id="team-red-select" aria-label="Opponent team"></select></label>
+            </div>
+            <button class="play-button" id="play-button" type="button"><span id="play-label">KICK OFF</span><span aria-hidden="true">↗</span></button>
+            <div class="key-guide">
+              <span><kbd>W A S D</kbd> MOVE <kbd>SPACE</kbd> SHOOT</span>
+              <span id="player-two-keys"><kbd>↑ ← ↓ →</kbd> MOVE <kbd>ENTER</kbd> SHOOT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="goal-flash" id="goal-flash" aria-live="assertive"></div>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="player-legend"><span class="legend-swatch blue-swatch"></span><span>PLAYER 1</span><span class="legend-separator">·</span><span class="muted" id="footer-blue-name">REAL MADRID</span></div>
+        <div class="game-tip"><span class="tip-star">✳</span> GET CLOSE TO THE BALL &amp; SHOOT</div>
+        <div class="player-legend right-legend"><span class="muted" id="footer-red-name">BARCELONA</span><span class="legend-separator">·</span><span id="footer-red-role">PLAYER 2</span><span class="legend-swatch red-swatch"></span></div>
+      </footer>
+
+      <nav class="touch-controls" id="touch-controls" data-mode="local" aria-label="Touch controls">
+        <div class="touch-player touch-blue">
+          <span class="touch-player-name">P1 <i id="touch-blue-name">REAL MADRID</i></span>
+          <div class="dpad" data-player="0" aria-label="Player one movement">
+            <button class="dpad-key dpad-up" data-dir="up" type="button" aria-label="Move up">▲</button>
+            <button class="dpad-key dpad-left" data-dir="left" type="button" aria-label="Move left">◀</button>
+            <button class="dpad-key dpad-down" data-dir="down" type="button" aria-label="Move down">▼</button>
+            <button class="dpad-key dpad-right" data-dir="right" type="button" aria-label="Move right">▶</button>
+          </div>
+          <button class="shoot-button" data-player="0" type="button" aria-label="Player one shoot"><span>✦</span> SHOOT</button>
+        </div>
+        <div class="touch-player touch-red">
+          <span class="touch-player-name"><span id="touch-red-role">P2</span> <i id="touch-red-name">BARCELONA</i></span>
+          <button class="shoot-button" data-player="1" type="button" aria-label="Player two shoot"><span>✦</span> SHOOT</button>
+          <div class="dpad" data-player="1" aria-label="Player two movement">
+            <button class="dpad-key dpad-up" data-dir="up" type="button" aria-label="Move up">▲</button>
+            <button class="dpad-key dpad-left" data-dir="left" type="button" aria-label="Move left">◀</button>
+            <button class="dpad-key dpad-down" data-dir="down" type="button" aria-label="Move down">▼</button>
+            <button class="dpad-key dpad-right" data-dir="right" type="button" aria-label="Move right">▶</button>
+          </div>
+        </div>
+      </nav>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
