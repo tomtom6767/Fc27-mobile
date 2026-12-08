@@ -232,7 +232,7 @@ kbd { margin-right: 5px; padding: 3px 4px; border: 1px solid rgba(230,245,230,.2
   .arena { max-height: min(72vh, 760px); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (pointer: coarse) {
   .game-shell { width: calc(100% - 24px); min-height: 100svh; padding: env(safe-area-inset-top) 0 max(10px, env(safe-area-inset-bottom)); }
   .topbar { height: 58px; flex-basis: 58px; }
   .wordmark { font-size: 19px; }
@@ -303,12 +303,21 @@ kbd { margin-right: 5px; padding: 3px 4px; border: 1px solid rgba(230,245,230,.2
 @media (orientation: landscape) and (max-height: 560px) {
   .game-shell { width: min(100% - 40px, 1200px); min-height: 100svh; padding-bottom: 0; }
   .topbar { height: 45px; flex-basis: 45px; }
-  .arena { min-height: 230px; max-height: calc(100svh - 86px); }
+  .arena { flex: 1 1 auto; height: auto; min-height: 150px; max-height: none; }
   .bottom-bar { min-height: 39px; }
   .overlay-card h1 { font-size: 56px; }
   .overlay-card p { margin: 13px 0; }
   .eyebrow { margin-bottom: 11px; }
   .key-guide { margin-top: 11px; }
+  .touch-controls { flex: 0 0 78px; min-height: 78px; padding: 2px 0; }
+  .touch-player { padding: 8px 7px 4px; }
+  .touch-player-name { top: 3px; left: 7px; font-size: 7px; }
+  .touch-player-name i { font-size: 6px; }
+  .joystick { width: 58px; height: 58px; flex-basis: 58px; margin-top: 8px; }
+  .action-buttons { flex: 0 0 auto; flex-direction: row; gap: 5px; margin-top: 8px; }
+  .shoot-button, .tackle-button { width: 36px; height: 36px; flex-basis: 36px; font-size: 5px; }
+  .shoot-button span { font-size: 12px; }
+  .tackle-button span { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

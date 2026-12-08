@@ -484,18 +484,6 @@ function drawPitch(time) {
   ctx.beginPath();
   ctx.rect(left, top, right - left, bottom - top);
   ctx.clip();
-  for (let group = 0; group < 4; group++) {
-    ctx.strokeStyle = `rgba(197, 255, 186, ${.018 + group * .008})`;
-    ctx.lineWidth = .7;
-    ctx.beginPath();
-    for (let i = group; i < 340; i += 4) {
-      const x = left + 8 + ((i * 97.31) % (right - left - 16));
-      const y = top + 8 + ((i * 53.77) % (bottom - top - 16));
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + 2.5, y - 1.4);
-    }
-    ctx.stroke();
-  }
   for (const light of lights) {
     const glow = .035 + (Math.sin(time * .001 + light.phase) + 1) * .008;
     const beam = ctx.createRadialGradient(light.x, 130, 3, light.x, 255, 235);
