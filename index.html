@@ -39,7 +39,7 @@
           <div class="overlay-card">
             <div class="eyebrow"><span class="live-dot"></span> THE STREET IS YOURS</div>
             <h1 id="overlay-title">OWN<br><span>THE PITCH.</span></h1>
-            <p id="overlay-copy">One ball. Two rivals. Ninety seconds to settle it.</p>
+            <p id="overlay-copy">Pick your clubs. One ball. Ninety seconds to settle it.</p>
             <div class="mode-picker" role="group" aria-label="Game mode">
               <button class="mode-button is-selected" type="button" data-mode="local" aria-pressed="true">2 PLAYERS</button>
               <button class="mode-button" type="button" data-mode="solo" aria-pressed="false">SOLO VS CPU</button>
@@ -51,8 +51,8 @@
             </div>
             <button class="play-button" id="play-button" type="button"><span id="play-label">KICK OFF</span><span aria-hidden="true">↗</span></button>
             <div class="key-guide">
-              <span><kbd>W A S D</kbd> MOVE <kbd>SPACE</kbd> SHOOT</span>
-              <span id="player-two-keys"><kbd>↑ ← ↓ →</kbd> MOVE <kbd>ENTER</kbd> SHOOT</span>
+              <span><kbd>W A S D</kbd> MOVE <kbd>SPACE</kbd> SHOOT <kbd>Q</kbd> TACKLE</span>
+              <span id="player-two-keys"><kbd>↑ ← ↓ →</kbd> MOVE <kbd>ENTER</kbd> SHOOT <kbd>R SHIFT</kbd> TACKLE</span>
             </div>
           </div>
         </div>
@@ -69,22 +69,22 @@
       <nav class="touch-controls" id="touch-controls" data-mode="local" aria-label="Touch controls">
         <div class="touch-player touch-blue">
           <span class="touch-player-name">P1 <i id="touch-blue-name">REAL MADRID</i></span>
-          <div class="dpad" data-player="0" aria-label="Player one movement">
-            <button class="dpad-key dpad-up" data-dir="up" type="button" aria-label="Move up">▲</button>
-            <button class="dpad-key dpad-left" data-dir="left" type="button" aria-label="Move left">◀</button>
-            <button class="dpad-key dpad-down" data-dir="down" type="button" aria-label="Move down">▼</button>
-            <button class="dpad-key dpad-right" data-dir="right" type="button" aria-label="Move right">▶</button>
+          <div class="joystick" data-player="0" role="application" aria-label="Player one movement joystick">
+            <span class="joystick-stick"></span>
           </div>
-          <button class="shoot-button" data-player="0" type="button" aria-label="Player one shoot"><span>✦</span> SHOOT</button>
+          <div class="action-buttons">
+            <button class="shoot-button" data-player="0" type="button" aria-label="Player one shoot"><span>✦</span> SHOOT</button>
+            <button class="tackle-button" data-player="0" type="button" aria-label="Player one slide tackle"><span>↘</span> TACKLE</button>
+          </div>
         </div>
         <div class="touch-player touch-red">
           <span class="touch-player-name"><span id="touch-red-role">P2</span> <i id="touch-red-name">BARCELONA</i></span>
-          <button class="shoot-button" data-player="1" type="button" aria-label="Player two shoot"><span>✦</span> SHOOT</button>
-          <div class="dpad" data-player="1" aria-label="Player two movement">
-            <button class="dpad-key dpad-up" data-dir="up" type="button" aria-label="Move up">▲</button>
-            <button class="dpad-key dpad-left" data-dir="left" type="button" aria-label="Move left">◀</button>
-            <button class="dpad-key dpad-down" data-dir="down" type="button" aria-label="Move down">▼</button>
-            <button class="dpad-key dpad-right" data-dir="right" type="button" aria-label="Move right">▶</button>
+          <div class="action-buttons">
+            <button class="shoot-button" data-player="1" type="button" aria-label="Player two shoot"><span>✦</span> SHOOT</button>
+            <button class="tackle-button" data-player="1" type="button" aria-label="Player two slide tackle"><span>↘</span> TACKLE</button>
+          </div>
+          <div class="joystick" data-player="1" role="application" aria-label="Player two movement joystick">
+            <span class="joystick-stick"></span>
           </div>
         </div>
       </nav>

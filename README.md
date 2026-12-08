@@ -8,6 +8,6 @@ Serve the project over HTTPS (or localhost), then open it in a modern browser. O
 
 Choose **SOLO VS CPU** or **2 PLAYERS** and pick clubs from Real Madrid, Barcelona, Manchester City, Liverpool, Arsenal, Paris Saint-Germain, Bayern Munich, and Inter. The game uses club names and kit colors with original, non-licensed player artwork.
 
-On phones, use the on-screen movement pad and shoot button. On desktop, player one uses **WASD + Space**; player two uses **arrow keys + Enter**. Get close to the ball before shooting.
+On phones, use the on-screen joystick to move, plus the **SHOOT** and **TACKLE** buttons. On desktop, player one uses **WASD + Space + Q**; player two uses **arrow keys + Enter + Right Shift**. Get close to the ball before shooting or sliding in for a tackle. Shots lift and bounce, and the ball rolls to a stop on the pitch.
 
 The match lasts 90 seconds. Goals, score, and the final result are shown on the pitch. Sound can be toggled from the top bar.
